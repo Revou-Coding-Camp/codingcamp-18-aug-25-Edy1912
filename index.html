@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Simple To-Do List</h1>
+            <p>Kelola tugas harian Anda dengan mudah</p>
+			<p>Dibuat Oleh : Edy Frienson Samosir</p>
+			<p>Dengan tujuan untuk menyelesaikan tugas Coding Mini Project dari RevoU</p>
+        </header>
+
+        <!-- Form Input -->
+        <div class="form-container">
+            <form id="todoForm">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        placeholder="Masukkan nama tugas..."
+                        required
+                    >
+                    <input 
+                        type="date" 
+                        id="dateInput" 
+                        required
+                    >
+                    <button type="submit" class="btn-add">Tambah Tugas</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-container">
+            <h3>Filter Tugas:</h3>
+            <div class="filter-buttons">
+                <button class="btn-filter active" onclick="filterTasks('all')">Semua</button>
+                <button class="btn-filter" onclick="filterTasks('completed')">Selesai</button>
+                <button class="btn-filter" onclick="filterTasks('pending')">Belum Selesai</button>
+                <button class="btn-filter" onclick="filterTasks('today')">Hari Ini</button>
+            </div>
+        </div>
+
+        <!-- Task Display Area -->
+        <div class="tasks-container">
+            <h3>Daftar Tugas:</h3>
+            <div id="tasksList" class="tasks-list">
+                <!-- Tasks will be displayed here -->
+            </div>
+            <div id="emptyState" class="empty-state">
+                <p>📋 Belum ada tugas. Tambahkan tugas pertama Anda!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="message" class="message hidden"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
